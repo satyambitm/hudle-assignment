@@ -2,6 +2,8 @@
 
 A sports venue booking app. Customers find a venue, create an account and book a slot. Admins manage venues, slots and bookings.
 
+**Live demo:** https://hudle-assignment.vercel.app (the first load can take about a minute while the free server wakes up)
+
 **Stack:** React + TypeScript (Vite) with axios, Node.js + Express + TypeScript, PostgreSQL with Prisma ORM.
 
 ## Run it
@@ -14,7 +16,7 @@ docker compose up --build
 
 Open http://localhost:8080. Demo venues with 30 days of slots are added on first start.
 Anyone can browse; create an account with any email to book.
-The admin area is at `/admin`, and the demo password is `admin123`.
+The admin area is at `/admin`, and the local demo password is `admin123`. The live demo uses a different one.
 
 ### Local development
 
@@ -158,3 +160,5 @@ Signed-in requests send `Authorization: Bearer <token>`. Errors look like `{ "er
 ## Deploy
 
 The Docker image serves both the API and the web app, so it runs anywhere that takes a Dockerfile and a PostgreSQL URL. `render.yaml` is a blueprint for Render: push the repo and choose **New > Blueprint**. Render generates the admin password, which is shown under the service's **Environment** tab.
+
+The live demo runs the web app on Vercel, with `client` as the root directory. `client/vercel.json` sends `/api` requests to the API on Render, so to deploy your own copy, change the URL there.
