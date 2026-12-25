@@ -157,4 +157,4 @@ Signed-in requests send `Authorization: Bearer <token>`. Errors look like `{ "er
 
 ## Deploy
 
-The Docker image serves both the API and the web app, so it runs anywhere that takes a Dockerfile and a PostgreSQL URL. `render.yaml` is a blueprint for Render: push the repo, choose **New > Blueprint**, and set `ADMIN_PASSWORD` when asked.
+The Docker image serves both the API and the web app, so it runs anywhere that takes a Dockerfile and a PostgreSQL URL. `render.yaml` is a blueprint for Render: push the repo and choose **New > Blueprint**. Render generates the admin password, which is shown under the service's **Environment** tab.
